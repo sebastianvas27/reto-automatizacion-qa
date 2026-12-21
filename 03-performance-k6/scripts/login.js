@@ -12,6 +12,17 @@ const usuarios = new SharedArray('usuarios', function () {
   });
 });
 
+// Por defecto prueba el servicio real. Con -e URL_BASE=... se apunta a otro.
+const URL_LOGIN = (__ENV.URL_BASE || 'https://fakestoreapi.com') + '/auth/login';
+
+function iniciarSesion(usuario) {
+  return http.post(
+    URL_LOGIN,
+    JSON.stringify({ username: usuario.user, password: usuario.passwd }),
+    { headers: { 'Content-Type': 'application/json' }, timeout: '60s' }
+  );
+}
+
 export const options = {
   scenarios: {
     login: {
@@ -33,15 +44,21 @@ export const options = {
   summaryTrendStats: ['avg', 'min', 'med', 'p(90)', 'p(95)', 'p(99)', 'max'],
 };
 
+// Antes de cargar, comprueba con una sola petición que el servicio responde
+export function setup() {
+  const r = iniciarSesion(usuarios[0]);
+  if (r.status !== 200 && r.status !== 201) {
+    console.error('Estado: ' + r.status + ' ' + r.error);
+    console.error('Servidor: ' + r.headers['Server'] + ' | Cf-Mitigated: ' + r.headers['Cf-Mitigated']);
+    console.error('Respuesta: ' + String(r.body).slice(0, 200));
+    exec.test.abort('El servicio no acepta el login: no se lanza la carga');
+  }
+}
+
 export default function () {
   // Recorre los usuarios del CSV por turnos
   const usuario = usuarios[exec.scenario.iterationInTest % usuarios.length];
-
-  const respuesta = http.post(
-    'https://fakestoreapi.com/auth/login',
-    JSON.stringify({ username: usuario.user, password: usuario.passwd }),
-    { headers: { 'Content-Type': 'application/json' }, timeout: '60s' }
-  );
+  const respuesta = iniciarSesion(usuario);
 
   check(respuesta, {
     'estado 200 o 201': (r) => r.status === 200 || r.status === 201,

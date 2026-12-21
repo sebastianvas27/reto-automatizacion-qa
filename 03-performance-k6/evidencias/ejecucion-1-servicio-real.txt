@@ -1,0 +1,43 @@
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+     execution: local
+        script: scripts/login.js
+ web dashboard: http://127.0.0.1:5665
+        output: -
+     scenarios: (100.00%) 1 scenario, 100 max VUs, 2m30s max duration (incl. graceful stop):
+              * login: 25.00 iterations/s for 2m0s (maxVUs: 50-100, gracefulStop: 30s)
+  █ THRESHOLDS 
+    checks
+    ✗ 'rate>0.97' rate=33.33%
+    http_req_duration
+    ✓ 'p(95)<1500' p(95)=52.44ms
+    http_req_failed
+    ✗ 'rate<0.03' rate=100.00%
+    http_reqs
+    ✓ 'rate>=20' rate=24.999258/s
+  █ TOTAL RESULTS 
+    checks_total.......: 9003   74.997775/s
+    checks_succeeded...: 33.33% 3001 out of 9003
+    checks_failed......: 66.66% 6002 out of 9003
+    ✗ estado 200 o 201
+      ↳  0% — ✓ 0 / ✗ 3001
+    ✗ devuelve un token
+      ↳  0% — ✓ 0 / ✗ 3001
+    ✓ responde en 1,5 s o menos
+    HTTP
+    http_req_duration....: avg=34.47ms min=13.18ms med=33.12ms p(90)=50.72ms p(95)=52.44ms p(99)=58.21ms max=186.21ms
+    http_req_failed......: 100.00% 3001 out of 3001
+    http_reqs............: 3001    24.999258/s
+    EXECUTION
+    iteration_duration...: avg=35.79ms min=13.43ms med=33.75ms p(90)=51.37ms p(95)=53.4ms  p(99)=91.64ms max=186.51ms
+    iterations...........: 3001    24.999258/s
+    vus..................: 1       min=0            max=2 
+    vus_max..............: 50      min=50           max=50
+    NETWORK
+    data_received........: 19 MB   155 kB/s
+    data_sent............: 568 kB  4.7 kB/s
+login ✓ [ 100% ] 000/050 VUs  2m0s  25.00 iters/s
+time="2026-12-21T20:40:47Z" level=error msg="thresholds on metrics 'checks, http_req_failed' have been crossed"

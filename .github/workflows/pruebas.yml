@@ -58,15 +58,27 @@ jobs:
       - uses: actions/checkout@v5
       - uses: grafana/setup-k6-action@v1
         with: { k6-version: '1.7.1' }
-      - name: Ejecutar prueba
+      - name: Prueba contra el servicio real
         working-directory: 03-performance-k6
         env:
           K6_WEB_DASHBOARD: 'true'
-          K6_WEB_DASHBOARD_EXPORT: reportes/reporte.html
+          K6_WEB_DASHBOARD_EXPORT: reportes/real/reporte.html
         run: |
           set -o pipefail
-          mkdir -p reportes
-          k6 run --summary-export reportes/resumen.json scripts/login.js 2>&1 | tee reportes/resumen.txt
+          mkdir -p reportes/real
+          k6 run --quiet --summary-export reportes/real/resumen.json scripts/login.js 2>&1 | tee reportes/real/resumen.txt
+      - name: Validar el script con el simulador
+        if: always()
+        working-directory: 03-performance-k6
+        env:
+          K6_WEB_DASHBOARD: 'true'
+          K6_WEB_DASHBOARD_EXPORT: reportes/simulador/reporte.html
+        run: |
+          set -o pipefail
+          mkdir -p reportes/simulador
+          node scripts/servidor-simulado.js &
+          sleep 2
+          k6 run --quiet -e URL_BASE=http://localhost:3000 --summary-export reportes/simulador/resumen.json scripts/login.js 2>&1 | tee reportes/simulador/resumen.txt
       - uses: actions/upload-artifact@v5
         if: always()
         with:
