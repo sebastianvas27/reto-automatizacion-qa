@@ -1,0 +1,30 @@
+EJERCICIO 1 - HALLAZGOS Y CONCLUSIONES
+
+RESULTADO DE LA EJECUCION
+[PENDIENTE: completar con el resultado real del reporte de Serenity]
+
+QUE SE VALIDA
+- Los dos productos elegidos aparecen en el carrito.
+- El total del carrito es la suma de los precios leídos en cada producto.
+- La confirmación muestra el mensaje, el monto y el nombre correctos.
+
+HALLAZGOS (leídos en el código público de la página, js/cart.js)
+1. La fecha de la confirmación sale con un mes menos. El código usa
+   date.getMonth(), que cuenta desde 0, y no le suma 1. En diciembre muestra 11
+   y en enero muestra 0.
+2. Al comprar solo se exigen el nombre y la tarjeta. País, ciudad, mes y año
+   pueden quedar vacíos, y la tarjeta acepta cualquier texto.
+3. No se comprueba que el carrito tenga productos, así que se puede comprar con
+   el carrito vacío.
+4. La confirmación muestra el número de tarjeta completo. Debería ocultarlo.
+
+DECISIONES
+- Se usan esperas explícitas porque la alerta "Product added" y las filas del
+  carrito llegan después, en peticiones separadas. Sin ellas la prueba sería
+  inestable.
+- El total se calcula con los precios de la página, no con un número fijo: si
+  cambia un precio, la prueba sigue siendo válida.
+
+LIMITACION
+Demoblaze es un sitio público compartido: si está caído o cambia su catálogo, la
+prueba puede fallar sin que haya un error en el código.

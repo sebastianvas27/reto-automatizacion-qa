@@ -1,0 +1,24 @@
+EJERCICIO 1 DE PERFORMANCE - HALLAZGOS Y CONCLUSIONES
+
+RESULTADO DE LA EJECUCION
+[PENDIENTE: completar con los valores reales de reportes/resumen.txt]
+- TPS alcanzados:
+- Tiempo de respuesta p(95) y máximo:
+- Tasa de error:
+- Conclusión: cumple / no cumple
+
+DECISIONES
+- Se usa "constant-arrival-rate" porque el requisito está en TPS. Este modo
+  mantiene el ritmo aunque el servicio se vuelva lento. Con un número fijo de
+  usuarios, si el servicio va lento también bajan las peticiones y el problema
+  queda oculto.
+- Se piden 25 TPS para superar con margen el mínimo de 20.
+- El límite de 1,5 segundos se evalúa con el percentil 95, para que una sola
+  petición lenta en Internet no invalide la prueba. Cada petición se compara
+  además con 1,5 segundos y el máximo aparece en el reporte.
+
+LIMITACIONES
+- El servicio es público, gratuito y está detrás de Cloudflare. Puede bloquear
+  tráfico automatizado. Un error 403 o 429 sería un bloqueo o un límite de
+  peticiones, no una medida de la capacidad del servicio.
+- El tiempo medido incluye el viaje por Internet desde donde corre la prueba.

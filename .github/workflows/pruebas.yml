@@ -1,0 +1,97 @@
+name: Pruebas del reto
+
+on:
+  workflow_dispatch: # boton "Run workflow"
+  push:
+    branches: [main]
+    paths: ['01-*/**', '02-*/**', '03-*/scripts/**', '03-*/datos/**', '.github/**']
+
+concurrency:
+  group: pruebas
+  cancel-in-progress: false
+
+permissions:
+  contents: write # para guardar los reportes en el repositorio
+
+jobs:
+  e2e:
+    name: E2E con Serenity
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: '17', cache: maven }
+      - name: Ejecutar pruebas
+        working-directory: 01-e2e-serenity
+        run: mvn -B clean verify
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: serenity
+          path: 01-e2e-serenity/target/site/serenity/
+
+  api:
+    name: API con Karate
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: '17', cache: maven }
+      - name: Ejecutar pruebas
+        working-directory: 02-api-karate
+        run: mvn -B clean test
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: karate
+          path: |
+            02-api-karate/target/karate-reports/
+            02-api-karate/target/salidas/
+
+  carga:
+    name: Carga con k6
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: grafana/setup-k6-action@v1
+        with: { k6-version: '1.7.1' }
+      - name: Ejecutar prueba
+        working-directory: 03-performance-k6
+        env:
+          K6_WEB_DASHBOARD: 'true'
+          K6_WEB_DASHBOARD_EXPORT: reportes/reporte.html
+        run: |
+          set -o pipefail
+          mkdir -p reportes
+          k6 run --summary-export reportes/resumen.json scripts/login.js 2>&1 | tee reportes/resumen.txt
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: k6
+          path: 03-performance-k6/reportes/
+
+  guardar-reportes:
+    name: Guardar reportes en el repositorio
+    needs: [e2e, api, carga]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with: { path: /tmp/reportes }
+      - name: Copiar y subir
+        run: |
+          rm -rf 01-e2e-serenity/reportes 02-api-karate/reportes 03-performance-k6/reportes
+          mkdir -p 01-e2e-serenity/reportes 02-api-karate/reportes 03-performance-k6/reportes
+          cp -r /tmp/reportes/serenity/. 01-e2e-serenity/reportes/ || true
+          cp -r /tmp/reportes/karate/. 02-api-karate/reportes/ || true
+          cp -r /tmp/reportes/k6/. 03-performance-k6/reportes/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Reportes de la ejecucion ${{ github.run_number }}"
+          git pull --rebase origin "${{ github.ref_name }}"
+          git push
