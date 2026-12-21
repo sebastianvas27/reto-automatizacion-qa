@@ -1,25 +1,29 @@
 EJERCICIO 2 - HALLAZGOS Y CONCLUSIONES
 
 RESULTADO DE LA EJECUCION
-[PENDIENTE: completar con el resultado real del reporte de Karate]
+Ejecutado el 21/12/2026 en GitHub Actions: 5 escenarios, 5 correctos.
+Reporte: reportes/karate-reports/karate-summary.html
+Entrada y salida de cada caso: reportes/salidas
 
-SALIDA ESPERADA POR CASO
-Los mensajes salen del código público de la página (js/index.js).
-1. Usuario nuevo          sin errorMessage
+SALIDA OBTENIDA POR CASO (todas con estado HTTP 200)
+1. Usuario nuevo          texto vacío, sin errorMessage
 2. Usuario existente      errorMessage "This user already exist."
 3. Login correcto         texto "Auth_token: ..."
 4. Clave incorrecta       errorMessage "Wrong password."
 5. Usuario inexistente    errorMessage "User does not exist."
 
 HALLAZGOS
-1. Los errores no se distinguen por el código HTTP: hay que leer el cuerpo de la
-   respuesta. Lo habitual sería 409 para un usuario existente y 401 para un
-   login fallido. [PENDIENTE: confirmar en reportes/salidas que "estado" es 200]
+1. Los errores también devuelven 200, así que no se distinguen por el
+   código HTTP: hay que leer el cuerpo de la respuesta. Lo habitual sería 409 para un usuario existente y 401 para un
+   login fallido.
 2. El login responde distinto si falla la clave o si no existe el usuario. Eso
    permite averiguar qué usuarios están registrados. Convendría un solo mensaje.
 3. La clave viaja en Base64, que es una codificación y no un cifrado. Lo que la
    protege en el camino es HTTPS.
 4. "This user already exist." tiene un error gramatical: debería ser "exists".
+5. El token de login no parece seguro. Está en Base64 y al decodificarlo se lee el
+   nombre de usuario seguido de un número. No se ve ninguna firma. Habría que
+   comprobar si el servidor acepta un token fabricado; aquí no se intentó.
 
 DECISIONES
 - Cada escenario crea su propio usuario. Así no dependen del orden y se pueden

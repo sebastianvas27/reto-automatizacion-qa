@@ -1,17 +1,22 @@
 EJERCICIO 1 - HALLAZGOS Y CONCLUSIONES
 
 RESULTADO DE LA EJECUCION
-[PENDIENTE: completar con el resultado real del reporte de Serenity]
+Ejecutado el 21/12/2026 en GitHub Actions: 1 escenario, 10 pasos, todos correctos,
+en unos 9 segundos. Se compraron un Samsung galaxy s6 (360) y un Sony vaio i5
+(790), y la confirmación mostró el total esperado de 1150 USD.
+Reporte: reportes/index.html. Capturas: carpeta evidencias.
 
 QUE SE VALIDA
 - Los dos productos elegidos aparecen en el carrito.
 - El total del carrito es la suma de los precios leídos en cada producto.
 - La confirmación muestra el mensaje, el monto y el nombre correctos.
 
-HALLAZGOS (leídos en el código público de la página, js/cart.js)
+HALLAZGOS
+El 1 y el 4 se ven en evidencias/confirmacion.png. El 2 y el 3 salen de leer el
+código público de la página (js/cart.js) y no se probaron.
 1. La fecha de la confirmación sale con un mes menos. El código usa
-   date.getMonth(), que cuenta desde 0, y no le suma 1. En diciembre muestra 11
-   y en enero muestra 0.
+   date.getMonth(), que cuenta desde 0, y no le suma 1. La compra del
+   21/12/2026 aparece como 21/11/2026. En enero mostraría el mes 0.
 2. Al comprar solo se exigen el nombre y la tarjeta. País, ciudad, mes y año
    pueden quedar vacíos, y la tarjeta acepta cualquier texto.
 3. No se comprueba que el carrito tenga productos, así que se puede comprar con

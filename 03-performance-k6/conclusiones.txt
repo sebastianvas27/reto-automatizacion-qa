@@ -1,11 +1,41 @@
 EJERCICIO 1 DE PERFORMANCE - HALLAZGOS Y CONCLUSIONES
 
 RESULTADO DE LA EJECUCION
-[PENDIENTE: completar con los valores reales de reportes/resumen.txt]
-- TPS alcanzados:
-- Tiempo de respuesta p(95) y máximo:
-- Tasa de error:
-- Conclusión: cumple / no cumple
+NO SE PUDO MEDIR EL SERVICIO REAL: Cloudflare bloqueó las peticiones.
+
+                        Servicio real     Simulador local
+                        (ejecución 1)     (ejecución 2)
+Peticiones              3001              3002
+TPS                     25,00             24,91
+Tiempo p(95)            52,44 ms          289,91 ms
+Tiempo máximo           186,21 ms         300,34 ms
+Errores                 100%              0%
+Resultado               no cumple         cumple
+
+- Ejecutado el 21/12/2026 desde GitHub Actions.
+- En la ejecución 1 fallaron todas las peticiones. Como k6 no mostraba el motivo,
+  se añadió al script una comprobación previa.
+- En la ejecución 2 esa comprobación mostró la causa: estado 403, servidor
+  cloudflare, cabecera "Cf-Mitigated: challenge" y la página "Just a moment...".
+  Es un reto antibots. El script se detuvo sin lanzar la carga.
+
+Evidencias: evidencias/ejecucion-1-servicio-real.txt, reportes/real y
+reportes/simulador.
+
+HALLAZGOS
+1. Los 52 ms de la ejecución 1 NO son un buen resultado. Es lo que tarda
+   Cloudflare en rechazar, no el login en responder. Un tiempo de respuesta solo
+   tiene sentido si la tasa de error es baja.
+2. Los 25 TPS de la ejecución 1 tampoco demuestran capacidad: ninguna petición
+   llegó a devolver un token.
+3. El simulador demuestra que el script lee el CSV, alcanza los 20 TPS y evalúa
+   bien los criterios. NO dice nada del rendimiento de fakestoreapi.com, porque
+   su demora (100 a 300 ms) es inventada.
+
+RECOMENDACIONES
+- No se intentó esquivar el bloqueo: es una protección del dueño del servicio.
+- Repetir la prueba desde una red permitida, o pedir que autoricen la IP de origen.
+- En un proyecto real, probar en un ambiente propio y con autorización.
 
 DECISIONES
 - Se usa "constant-arrival-rate" porque el requisito está en TPS. Este modo
@@ -18,7 +48,6 @@ DECISIONES
   además con 1,5 segundos y el máximo aparece en el reporte.
 
 LIMITACIONES
-- El servicio es público, gratuito y está detrás de Cloudflare. Puede bloquear
-  tráfico automatizado. Un error 403 o 429 sería un bloqueo o un límite de
-  peticiones, no una medida de la capacidad del servicio.
+- El bloqueo puede depender de la red. Desde otra conexión el resultado podría ser
+  distinto.
 - El tiempo medido incluye el viaje por Internet desde donde corre la prueba.

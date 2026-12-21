@@ -9,6 +9,16 @@
 
 Las carpetas 01 a 03 tienen un `readme.txt` con los pasos y un `conclusiones.txt`.
 
+## Resultados del 21/12/2026
+
+| Ejercicio | Resultado |
+|---|---|
+| E2E | Correcto: 1 escenario, 10 pasos |
+| API | Correcto: 5 de 5 escenarios |
+| Carga | **Bloqueada por Cloudflare (403).** El script se validó con un simulador local |
+
+Por ese bloqueo, el flujo de **Actions** aparece en rojo. Se dejó así a propósito, para no ocultar que el servicio real no se pudo medir. Los detalles están en `03-performance-k6/conclusiones.txt`.
+
 ## Ejecutar sin instalar nada
 
 1. Haz un fork de este repositorio o usa uno propio con este contenido.

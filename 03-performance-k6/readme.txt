@@ -2,6 +2,7 @@ EJERCICIO 1 DE PERFORMANCE - PRUEBA DE CARGA DEL LOGIN
 
 VERSIONES
 - k6 1.7.1
+- Node.js 18 o superior (solo para el simulador)
 
 INSTALACION
 Descargar k6 1.7.1 de https://github.com/grafana/k6/releases y comprobar con:
@@ -17,9 +18,17 @@ PASOS
    Para generar también el reporte HTML (Linux o Mac):
       K6_WEB_DASHBOARD=true K6_WEB_DASHBOARD_EXPORT=reportes/reporte.html k6 run scripts/login.js
 
+VALIDAR EL SCRIPT SIN EL SERVICIO REAL
+En una terminal:
+      node scripts/servidor-simulado.js
+En otra:
+      k6 run -e URL_BASE=http://localhost:3000 scripts/login.js
+Sirve para comprobar el script, no para medir fakestoreapi.com.
+
 SIN COMPUTADORA
 En GitHub: Actions > Pruebas del reto > Run workflow.
-Los resultados quedan en 03-performance-k6/reportes.
+Los resultados quedan en 03-performance-k6/reportes/real y reportes/simulador.
+La prueba real aparece en rojo mientras Cloudflare la bloquee (ver conclusiones.txt).
 
 ESCENARIO
 - Servicio: POST https://fakestoreapi.com/auth/login
