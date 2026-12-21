@@ -1,0 +1,45 @@
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.97' rate=100.00%
+
+    http_req_duration
+    ✓ 'p(95)<1500' p(95)=289.91ms
+
+    http_req_failed
+    ✓ 'rate<0.03' rate=0.00%
+
+    http_reqs
+    ✓ 'rate>=20' rate=24.908405/s
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 9003    74.700322/s
+    checks_succeeded...: 100.00% 9003 out of 9003
+    checks_failed......: 0.00%   0 out of 9003
+
+    ✓ estado 200 o 201
+    ✓ devuelve un token
+    ✓ responde en 1,5 s o menos
+
+    HTTP
+    http_req_duration..............: avg=200.13ms min=99.72ms med=200.37ms p(90)=280.62ms p(95)=289.91ms p(99)=298.69ms max=300.34ms
+      { expected_response:true }...: avg=200.13ms min=99.72ms med=200.37ms p(90)=280.62ms p(95)=289.91ms p(99)=298.69ms max=300.34ms
+    http_req_failed................: 0.00%  0 out of 3002
+    http_reqs......................: 3002   24.908405/s
+
+    EXECUTION
+    iteration_duration.............: avg=200.39ms min=99.94ms med=200.61ms p(90)=280.9ms  p(95)=290.13ms p(99)=298.92ms max=300.68ms
+    iterations.....................: 3001   24.900107/s
+    vus............................: 4      min=3         max=7 
+    vus_max........................: 50     min=50        max=50
+
+    NETWORK
+    data_received..................: 597 kB 5.0 kB/s
+    data_sent......................: 528 kB 4.4 kB/s
+
+
+

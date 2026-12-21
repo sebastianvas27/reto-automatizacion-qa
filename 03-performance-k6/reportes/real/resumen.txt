@@ -1,0 +1,40 @@
+time="2026-12-21T20:42:35Z" level=error msg="Estado: 403 " source=console
+time="2026-12-21T20:42:35Z" level=error msg="Servidor: cloudflare | Cf-Mitigated: challenge" source=console
+time="2026-12-21T20:42:35Z" level=error msg="Respuesta: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta nam" source=console
+time="2026-12-21T20:42:35Z" level=warning msg="The test run was short, report generation was skipped (not enough data)"
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.97' rate=0.00%
+
+    http_req_duration
+    ✓ 'p(95)<1500' p(95)=45.29ms
+
+    http_req_failed
+    ✗ 'rate<0.03' rate=100.00%
+
+    http_reqs
+    ✗ 'rate>=20' rate=7.773497/s
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 0     0/s
+    checks_succeeded...: 0.00% 0 out of 0
+    checks_failed......: 0.00% 0 out of 0
+
+
+    HTTP
+    http_req_duration...: avg=45.29ms min=45.29ms med=45.29ms p(90)=45.29ms p(95)=45.29ms p(99)=45.29ms max=45.29ms
+    http_req_failed.....: 100.00% 1 out of 1
+    http_reqs...........: 1       7.773497/s
+
+    NETWORK
+    data_received.......: 11 kB   84 kB/s
+    data_sent...........: 1.9 kB  15 kB/s
+
+
+
+time="2026-12-21T20:42:35Z" level=error msg="test aborted: El servicio no acepta el login: no se lanza la carga"
